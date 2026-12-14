@@ -29,3 +29,4 @@ namespace AkdagMermerLojistikSistemi.services.Interfaces
         // Yakit anomalisi regresyon modeli icin tamamlanan sefer detaylari
         List<SeferAnalizOzeti> TamamlananSeferleriGetir(int cekiciId, DateTime baslangic, DateTime bitis);
     }
+}
