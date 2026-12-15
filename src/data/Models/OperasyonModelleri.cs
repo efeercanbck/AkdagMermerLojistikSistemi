@@ -7,9 +7,7 @@ namespace AkdagMermerLojistikSistemi.data.Models
         public int Id { get; set; }
         public string Ad { get; set; } = string.Empty;
         public string Tip { get; set; } = string.Empty;
-        public string IlceIl { get; set; } = string.Empty;
-        public double Enlem { get; set; }
-        public double Boylam { get; set; }
+        public string Il { get; set; } = string.Empty;
     }
 
     public class Guzergah
@@ -20,7 +18,6 @@ namespace AkdagMermerLojistikSistemi.data.Models
         public double MesafeKm { get; set; }
         public double OcakYoluOrani { get; set; }
         public double StandartSureSaat { get; set; }
-        public string YolTipi { get; set; } = string.Empty;
     }
 
     public class Surucu
@@ -52,7 +49,6 @@ namespace AkdagMermerLojistikSistemi.data.Models
         public DateTime TalepTarihi { get; set; }
         public DateTime IstenenTarih { get; set; }
         public string Durum { get; set; } = TalepDurumlari.Beklemede;
-        public string? Aciklama { get; set; }
     }
 
     public class YukKalemi
@@ -61,7 +57,6 @@ namespace AkdagMermerLojistikSistemi.data.Models
         public int TalepId { get; set; }
         public string YukTipi { get; set; } = "Blok"; // Blok | PlakaPaleti
         public double AgirlikTon { get; set; }
-        public string? Boyut { get; set; }
         public int? SeferId { get; set; }
         public int? DisTasiyiciAtamaId { get; set; }
     }
@@ -82,6 +77,5 @@ namespace AkdagMermerLojistikSistemi.data.Models
         public double BosDonusKm { get; set; }
         public double? KantarAgirlikTon { get; set; }
         public string Durum { get; set; } = SeferDurumlari.Planlandi;
-        public string? Notlar { get; set; }
     }
 }

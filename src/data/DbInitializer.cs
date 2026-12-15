@@ -18,15 +18,18 @@ namespace AkdagMermerLojistikSistemi.data
                 walKomut.ExecuteNonQuery();
             }
 
+            //Müşteri giriş yaptığında LokasyonId değişkeni Lokasyon daki ID'e atanacak ve VarisLokasyonId ile eşleşecek. Böylece müşteri sadece kendi lokasyonuna ait talepleri görebilecek.
+            //Lokasyonda seçilen ID ise Guzergah tablosundaki CikisLokasyonId ile eşleşecek ve sadece o lokasyondan başlayan güzergahlar listelenecek.
+            //Bu eşleşmeler sonucunda sevk planlayıcı sadece kendi lokasyonuna ait güzergahları ve müşterileri görebilecek. Böylece sistemdeki tüm lokasyonlar ve güzergahlar tek bir veritabanında tutulacak, ancak kullanıcılar sadece kendi lokasyonlarına ait verilere erişebilecek.
+
+
             string sql = @"
             -- 1. Lokasyon (Ocak, Fabrika, Liman, Musteri)
             CREATE TABLE IF NOT EXISTS Lokasyon (
                 Id INTEGER PRIMARY KEY AUTOINCREMENT,
                 Ad TEXT NOT NULL,
                 Tip TEXT NOT NULL CHECK (Tip IN ('Ocak', 'Fabrika', 'Liman', 'Musteri')),
-                IlceIl TEXT NOT NULL,
-                Enlem REAL NOT NULL,
-                Boylam REAL NOT NULL
+                Il TEXT NOT NULL
             );
 
             -- 2. Guzergah
@@ -37,7 +40,6 @@ namespace AkdagMermerLojistikSistemi.data
                 MesafeKm REAL NOT NULL CHECK (MesafeKm > 0),
                 OcakYoluOrani REAL NOT NULL CHECK (OcakYoluOrani >= 0 AND OcakYoluOrani <= 1),
                 StandartSureSaat REAL NOT NULL CHECK (StandartSureSaat > 0),
-                YolTipi TEXT NOT NULL,
                 CHECK (CikisLokasyonId <> VarisLokasyonId),
                 FOREIGN KEY (CikisLokasyonId) REFERENCES Lokasyon(Id),
                 FOREIGN KEY (VarisLokasyonId) REFERENCES Lokasyon(Id)
@@ -47,7 +49,6 @@ namespace AkdagMermerLojistikSistemi.data
             CREATE TABLE IF NOT EXISTS Cekici (
                 Id INTEGER PRIMARY KEY AUTOINCREMENT,
                 Plaka TEXT NOT NULL UNIQUE,
-                MarkaModel TEXT NOT NULL,
                 DaraTon REAL NOT NULL CHECK (DaraTon > 0),
                 AlimBedeli REAL NOT NULL CHECK (AlimBedeli > 0),
                 ModelYili INTEGER NOT NULL CHECK (ModelYili >= 1995),
@@ -100,8 +101,7 @@ namespace AkdagMermerLojistikSistemi.data
                 TalepTarihi TEXT NOT NULL,
                 IstenenTarih TEXT NOT NULL,
                 Durum TEXT NOT NULL DEFAULT 'Beklemede'
-                    CHECK (Durum IN ('Beklemede', 'Planlandi', 'Yolda', 'Tamamlandi', 'Iptal')),
-                Aciklama TEXT NULL,
+                    CHECK (Durum IN ('Beklemede', 'Planlandi', 'Yolda', 'Tamamlandi', 'Iptal'))
                 FOREIGN KEY (GuzergahId) REFERENCES Guzergah(Id),
                 FOREIGN KEY (OlusturanKullaniciId) REFERENCES Kullanici(Id)
             );
@@ -110,7 +110,6 @@ namespace AkdagMermerLojistikSistemi.data
             CREATE TABLE IF NOT EXISTS DisTasiyici (
                 Id INTEGER PRIMARY KEY AUTOINCREMENT,
                 FirmaAdi TEXT NOT NULL UNIQUE,
-                Iletisim TEXT NULL,
                 AktifMi INTEGER NOT NULL DEFAULT 1 CHECK (AktifMi IN (0, 1))
             );
 
@@ -121,7 +120,6 @@ namespace AkdagMermerLojistikSistemi.data
                 GuzergahId INTEGER NOT NULL,
                 TarifeTipi TEXT NOT NULL CHECK (TarifeTipi IN ('SeferBasi', 'TonBasi')),
                 BirimFiyat REAL NOT NULL CHECK (BirimFiyat > 0),
-                GecerlilikTarihi TEXT NOT NULL,
                 UNIQUE (DisTasiyiciId, GuzergahId, TarifeTipi),
                 FOREIGN KEY (DisTasiyiciId) REFERENCES DisTasiyici(Id),
                 FOREIGN KEY (GuzergahId) REFERENCES Guzergah(Id)
@@ -159,7 +157,6 @@ namespace AkdagMermerLojistikSistemi.data
                 KantarAgirlikTon REAL NULL CHECK (KantarAgirlikTon > 0),
                 Durum TEXT NOT NULL DEFAULT 'Planlandi'
                     CHECK (Durum IN ('Planlandi', 'Yolda', 'Tamamlandi', 'Iptal')),
-                Notlar TEXT NULL,
                 CHECK (VarisKm IS NULL OR CikisKm IS NULL OR VarisKm >= CikisKm),
                 FOREIGN KEY (CekiciId) REFERENCES Cekici(Id),
                 FOREIGN KEY (DorseId) REFERENCES Dorse(Id),
@@ -173,7 +170,6 @@ namespace AkdagMermerLojistikSistemi.data
                 TalepId INTEGER NOT NULL,
                 YukTipi TEXT NOT NULL CHECK (YukTipi IN ('Blok', 'PlakaPaleti')),
                 AgirlikTon REAL NOT NULL CHECK (AgirlikTon > 0),
-                Boyut TEXT NULL,
                 SeferId INTEGER NULL,
                 DisTasiyiciAtamaId INTEGER NULL,
                 CHECK (NOT (SeferId IS NOT NULL AND DisTasiyiciAtamaId IS NOT NULL)),
