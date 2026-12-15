@@ -1,0 +1,424 @@
+﻿<Window x:Class="AkdagMermerLojistikSistemi.ui.FiloMuduruPenceresi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Akdağ Mermer - Filo Müdürü Yönetim Paneli"
+        Height="840" Width="1380"
+        Background="#0D1117" WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style x:Key="NavButonStili" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0,0,0,2"/>
+            <Setter Property="Padding" Value="13,10"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="KpiKartStili" TargetType="Border">
+            <Setter Property="Background" Value="#161B26"/>
+            <Setter Property="BorderBrush" Value="#263042"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="16,14"/>
+            <Setter Property="Margin" Value="5,0"/>
+        </Style>
+
+        <Style x:Key="PanelKartStili" TargetType="Border">
+            <Setter Property="Background" Value="#161B26"/>
+            <Setter Property="BorderBrush" Value="#263042"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="RowBackground" Value="#161B26"/>
+            <Setter Property="AlternatingRowBackground" Value="#1B2230"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#263042"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="RowHeight" Value="34"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#111620"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderBrush" Value="#263042"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 1. ÜST KULLANICI BİLGİ ÇUBUĞU -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,14">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="40" Height="40" CornerRadius="20" Background="#1D4ED8" Margin="0,0,12,0">
+                    <TextBlock x:Name="TxtAvatarHarf" Text="FM" Foreground="White" FontWeight="Bold" FontSize="15"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtKullaniciBaslik" Text="Filo Müdürü"
+                               Foreground="White" FontSize="15" FontWeight="Bold"/>
+                    <TextBlock Text="Filo Müdürü | Akdağ Mermer Lojistik"
+                               Foreground="#94A3B8" FontSize="12"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Button x:Name="BtnCikisYap" Content="Çıkış Yap" HorizontalAlignment="Right"
+                    Background="#1E293B" Foreground="#E2E8F0" BorderBrush="#334155" BorderThickness="1"
+                    Padding="14,7" FontSize="13" Cursor="Hand" Click="BtnCikisYap_Click"/>
+        </DockPanel>
+
+        <!-- 2. ÜST NAVİGASYON MENÜSÜ -->
+        <Border Grid.Row="1" Background="#161B26" BorderBrush="#263042" BorderThickness="1"
+                CornerRadius="8" Padding="6,0" Margin="0,0,0,16">
+            <StackPanel x:Name="NavMenuPanel" Orientation="Horizontal">
+                <Button x:Name="BtnNavDashboard" Tag="SayfaDashboard" Content="🏠 Genel Dashboard"
+                        Style="{StaticResource NavButonStili}" Foreground="#38BDF8" BorderBrush="#38BDF8"
+                        Click="NavMenu_Click"/>
+                <Button x:Name="BtnNavMaliyetParam" Tag="SayfaMaliyetParametreleri" Content="⚙ Maliyet Parametreleri"
+                        Style="{StaticResource NavButonStili}" Click="NavMenu_Click"/>
+                <Button x:Name="BtnNav3PL" Tag="Sayfa3PLTarifeleri" Content="📋 3PL Tarifeleri"
+                        Style="{StaticResource NavButonStili}" Click="NavMenu_Click"/>
+                <Button x:Name="BtnNavRaporlar" Tag="SayfaMaliyetRaporlari" Content="📊 Maliyet &amp; Karar Raporları"
+                        Style="{StaticResource NavButonStili}" Click="NavMenu_Click"/>
+                <Button x:Name="BtnNavAracTco" Tag="SayfaAracTco" Content="🚛 Araç TCO &amp; Yakıt Analizi"
+                        Style="{StaticResource NavButonStili}" Click="NavMenu_Click"/>
+                <Button x:Name="BtnNavKarar" Tag="SayfaFilo3PLKarar" Content="⚖ Kendi Filo vs. 3PL Karar"
+                        Style="{StaticResource NavButonStili}" Click="NavMenu_Click"/>
+                <Button x:Name="BtnNavBildirim" Tag="SayfaBildirimler" Content="🔔 Bildirimler &amp; Uyarılar"
+                        Style="{StaticResource NavButonStili}" Click="NavMenu_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 3. DİNAMİK SAYFA İÇERİKLERİ -->
+        <Grid Grid.Row="2">
+
+            <!-- SEKME 1: GENEL DASHBOARD -->
+            <Grid x:Name="SayfaDashboard" Visibility="Visible">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="310"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="-5,0,-5,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource KpiKartStili}">
+                        <StackPanel>
+                            <TextBlock Text="📅 Bugünkü Seferler" Foreground="#94A3B8" FontSize="12"/>
+                            <TextBlock x:Name="TxtKpiSefer" Text="14 Sefer" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,4"/>
+                            <TextBlock Text="10 Kendi Filo | 4 3PL Nakliye" Foreground="#64748B" FontSize="11"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource KpiKartStili}">
+                        <StackPanel>
+                            <TextBlock Text="📦 Ortalama Araç Doluluk" Foreground="#94A3B8" FontSize="12"/>
+                            <TextBlock x:Name="TxtKpiDoluluk" Text="88.4%" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,4"/>
+                            <TextBlock Text="Ağırlık Bazında, FFD" Foreground="#64748B" FontSize="11"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource KpiKartStili}">
+                        <StackPanel>
+                            <TextBlock Text="✔ Filo Kullanılabilirliği" Foreground="#34D399" FontSize="12"/>
+                            <TextBlock x:Name="TxtKpiKullanilabilirlik" Text="%91.7" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,4"/>
+                            <TextBlock x:Name="TxtKpiKullanilabilirlikDetay" Text="10 Çekici, 12 Dorse | 1 Bakımda" Foreground="#64748B" FontSize="11"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="3" Style="{StaticResource KpiKartStili}">
+                        <StackPanel>
+                            <TextBlock Text="💰 Ton-Km Maliyeti (Kendi)" Foreground="#38BDF8" FontSize="12"/>
+                            <TextBlock x:Name="TxtKpiTonKm" Text="1.84 TL/ton-km" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,4"/>
+                            <TextBlock x:Name="TxtKpiTonKm3PL" Text="3PL Ortalaması: 2.35 TL" Foreground="#64748B" FontSize="11"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="4" Style="{StaticResource KpiKartStili}" BorderBrush="#7F1D1D">
+                        <StackPanel>
+                            <TextBlock Text="⚠ Yakıt Anomalisi" Foreground="#F87171" FontSize="12" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TxtKpiAnomali" Text="2 Uyarı" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,4"/>
+                            <TextBlock Text="Son 30 Gün | Teknik Kontrol Önerisi" Foreground="#FCA5A5" FontSize="11"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.05*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource PanelKartStili}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock Text="📈 Kendi Filo vs. 3PL Başa Baş Analizi" Foreground="White" FontSize="15" FontWeight="Bold"/>
+                                    <TextBlock Text="(Milas - Güllük Limanı | Yıllık Hedef: 180 Sefer)" Foreground="#94A3B8" FontSize="11.5"/>
+                                </StackPanel>
+                                <Border x:Name="BrdBasaBasKarar" HorizontalAlignment="Right" VerticalAlignment="Top" Background="#064E3B"
+                                        BorderBrush="#10B981" BorderThickness="1" CornerRadius="6" Padding="10,4">
+                                    <TextBlock x:Name="TxtBasaBasKarar" Text="Ek Araç Alımı: ÖNERİLİR" Foreground="#34D399" FontSize="12" FontWeight="Bold"/>
+                                </Border>
+                            </DockPanel>
+
+                            <Canvas x:Name="CanvasBasaBas" Grid.Row="1" Background="#111620" Margin="0,0,0,10">
+                                <Line x:Name="LineKendiFilo" X1="30" Y1="100" X2="540" Y2="55" Stroke="#3B82F6" StrokeThickness="2.5"/>
+                                <Line x:Name="Line3PL" X1="30" Y1="130" X2="540" Y2="20" Stroke="#2DD4BF" StrokeThickness="2.5"/>
+                                <Ellipse x:Name="DotKesisim" Canvas.Left="248" Canvas.Top="77" Width="10" Height="10" Fill="White" Stroke="#3B82F6" StrokeThickness="2"/>
+                                <Border x:Name="BrdNoktaEtiket" Canvas.Left="205" Canvas.Top="46" Background="#1E293B" BorderBrush="#475569" BorderThickness="1" CornerRadius="4" Padding="6,2">
+                                    <TextBlock x:Name="TxtBasaBasEtiket" Text="N* = 142 Sefer/Yıl" Foreground="White" FontSize="11" FontWeight="Bold"/>
+                                </Border>
+                                <TextBlock Canvas.Left="12" Canvas.Top="115" Text="0 Sefer" Foreground="#64748B" FontSize="10"/>
+                                <TextBlock Canvas.Left="480" Canvas.Top="115" Text="300 Sefer/Yıl" Foreground="#64748B" FontSize="10"/>
+                            </Canvas>
+
+                            <Border Grid.Row="2" Background="#111620" BorderBrush="#263042" BorderThickness="1" CornerRadius="6" Padding="10,6">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="⛽ Motorin Senaryosu:" Foreground="#94A3B8" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <Slider x:Name="SldMotorinSenaryo" Grid.Column="1" Minimum="-30" Maximum="60" Value="0" TickFrequency="5" IsSnapToTickEnabled="True"
+                                            VerticalAlignment="Center" Cursor="Hand" ValueChanged="SldMotorinSenaryo_ValueChanged"/>
+                                    <TextBlock x:Name="TxtSliderDeger" Grid.Column="2" Text="%0 (45.0 TL/L)"
+                                               Foreground="#38BDF8" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0" Width="105" TextAlignment="Right"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource PanelKartStili}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="🛠 Yaklaşan Önleyici Bakım &amp; Tarih Tahmini (Km &amp; Gün Eşiği)"
+                                       Foreground="White" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <DataGrid x:Name="DgYaklasanBakimlar" Grid.Row="1" IsReadOnly="True">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Plaka" Binding="{Binding Plaka}" Width="105"/>
+                                    <DataGridTextColumn Header="Bakım Türü" Binding="{Binding BakimTuru}" Width="125"/>
+                                    <DataGridTextColumn Header="Kalan Km / Gün" Binding="{Binding KalanBilgi}" Width="120"/>
+                                    <DataGridTextColumn Header="Tahmini Tarih" Binding="{Binding TahminiTarih}" Width="105"/>
+                                    <DataGridTextColumn Header="Önerilen Gün" Binding="{Binding OnerilenGun}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="2" Style="{StaticResource PanelKartStili}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="⇄ Aktif Ağır Yük Seferleri &amp; Kantar Doğrulama"
+                                   Foreground="White" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <DataGrid x:Name="DgAktifSeferler" Grid.Row="1" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Sefer No" Binding="{Binding SeferNo}" Width="95"/>
+                                <DataGridTextColumn Header="Araç / Dorse" Binding="{Binding AracDorse}" Width="190"/>
+                                <DataGridTextColumn Header="Sürücü" Binding="{Binding Surucu}" Width="130"/>
+                                <DataGridTextColumn Header="Güzergâh" Binding="{Binding Guzergah}" Width="*"/>
+                                <DataGridTextColumn Header="Blok Yükü (Ton)" Binding="{Binding BlokYuku}" Width="120"/>
+                                <DataGridTextColumn Header="Kantar Ağırlığı" Binding="{Binding KantarAgirligi}" Width="130"/>
+                                <DataGridTextColumn Header="Doluluk" Binding="{Binding Doluluk}" Width="95"/>
+                                <DataGridTextColumn Header="Durum" Binding="{Binding Durum}" Width="115"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- SEKME 2: MALİYET PARAMETRELERİ -->
+            <Border x:Name="SayfaMaliyetParametreleri" Style="{StaticResource PanelKartStili}" Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Grid.Row="0" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="⚙ Sistem ve Maliyet Parametreleri" Foreground="White" FontSize="18" FontWeight="Bold"/>
+                            <TextBlock Text="Tablodaki 'Değer' hücresine çift tıklayarak güncelleyip kaydedebilirsiniz (MaliyetParametresi tablosu)."
+                                       Foreground="#94A3B8" FontSize="12" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <Button Content="💾 Değişiklikleri Veritabanına Kaydet" HorizontalAlignment="Right"
+                                Background="#2563EB" Foreground="White" FontWeight="Bold" Padding="16,8"
+                                BorderThickness="0" Cursor="Hand" Click="BtnParametreKaydet_Click"/>
+                    </DockPanel>
+                    <DataGrid x:Name="DgMaliyetParametreleri" Grid.Row="1" IsReadOnly="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Parametre Anahtarı" Binding="{Binding Anahtar}" Width="240" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Değer (Düzenlenebilir)" Binding="{Binding Deger}" Width="170" IsReadOnly="False"/>
+                            <DataGridTextColumn Header="Birim" Binding="{Binding Birim}" Width="100" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Açıklama" Binding="{Binding Aciklama}" Width="*" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Son Güncelleme" Binding="{Binding GuncellemeTarihi}" Width="160" IsReadOnly="True"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- SEKME 3: 3PL TARİFELERİ -->
+            <Border x:Name="Sayfa3PLTarifeleri" Style="{StaticResource PanelKartStili}" Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="📋 Dış Taşıyıcı (3PL) Güzergâh Tarifeleri" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                    <DataGrid x:Name="Dg3PLTarifeleri" Grid.Row="1" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Firma Adı" Binding="{Binding FirmaAdi}" Width="240"/>
+                            <DataGridTextColumn Header="Güzergâh" Binding="{Binding Guzergah}" Width="*"/>
+                            <DataGridTextColumn Header="Tarife Tipi" Binding="{Binding TarifeTipi}" Width="160"/>
+                            <DataGridTextColumn Header="Birim Fiyat" Binding="{Binding BirimFiyat}" Width="160"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- SEKME 4: MALİYET & KARAR RAPORLARI -->
+            <Border x:Name="SayfaMaliyetRaporlari" Style="{StaticResource PanelKartStili}" Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Grid.Row="0" Margin="0,0,0,15">
+                        <TextBlock Text="📊 Rapor 2 &amp; Rapor 4: Filo Maliyet ve Kullanılabilirlik Raporu" Foreground="White" FontSize="18" FontWeight="Bold"/>
+                        <Button Content="📥 CSV Olarak Dışa Aktar" HorizontalAlignment="Right"
+                                Background="#059669" Foreground="White" FontWeight="Bold" Padding="14,8"
+                                BorderThickness="0" Cursor="Hand" Click="BtnCsvAktar_Click"/>
+                    </DockPanel>
+                    <DataGrid x:Name="DgRaporOzet" Grid.Row="1" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Çekici Plaka" Binding="{Binding Plaka}" Width="150"/>
+                            <DataGridTextColumn Header="Güncel Km" Binding="{Binding GuncelKm}" Width="150"/>
+                            <DataGridTextColumn Header="Yıllık Sabit (F)" Binding="{Binding SabitMaliyet}" Width="170"/>
+                            <DataGridTextColumn Header="Değişken (TL/km)" Binding="{Binding DegiskenMaliyet}" Width="170"/>
+                            <DataGridTextColumn Header="Toplam TCO" Binding="{Binding ToplamTco}" Width="180"/>
+                            <DataGridTextColumn Header="Kullanılabilirlik" Binding="{Binding Kullanilabilirlik}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- SEKME 5: ARAÇ TCO & YAKIT ANOMALİ ANALİZİ -->
+            <Border x:Name="SayfaAracTco" Style="{StaticResource PanelKartStili}" Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Grid.Row="0" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="🚛 Yakıt Regresyonu ve Anomali Tespiti (Rapor 3)" Foreground="White" FontSize="18" FontWeight="Bold"/>
+                            <TextBlock Text="Beklenen Tüketim = β0 + β1·Yük(ton) + β2·OcakYoluOranı (%15 üzeri sapmalar işaretlenir)" Foreground="#94A3B8" FontSize="12"/>
+                        </StackPanel>
+                        <CheckBox x:Name="ChkOcakYoluDahil" Content="Ocak Yolu Oranını Modele Dahil Et" IsChecked="True"
+                                  Foreground="#38BDF8" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Right"
+                                  Checked="ChkOcakYolu_Changed" Unchecked="ChkOcakYolu_Changed"/>
+                    </DockPanel>
+                    <DataGrid x:Name="DgYakitAnomali" Grid.Row="1" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Plaka" Binding="{Binding Plaka}" Width="130"/>
+                            <DataGridTextColumn Header="Tarih" Binding="{Binding Tarih}" Width="120"/>
+                            <DataGridTextColumn Header="Gerçekleşen (L/100km)" Binding="{Binding GercekL100Km}" Width="160"/>
+                            <DataGridTextColumn Header="Beklenen (L/100km)" Binding="{Binding BeklenenL100Km}" Width="160"/>
+                            <DataGridTextColumn Header="Sapma (%)" Binding="{Binding SapmaYuzde}" Width="120"/>
+                            <DataGridTextColumn Header="Durum / Uyarı" Binding="{Binding DurumMesaji}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- SEKME 6: KENDİ FİLO VS. 3PL KARAR -->
+            <Border x:Name="SayfaFilo3PLKarar" Style="{StaticResource PanelKartStili}" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="⚖ Kendi Filo vs. 3PL Sefer Bazlı Karar Karşılaştırması" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
+                    <TextBlock Text="Sevk planlayıcının bekleyen talepleri için kendi filo değişken maliyeti (v·km) ile 3PL tekliflerini karşılaştırır." Foreground="#94A3B8" FontSize="13"/>
+                </StackPanel>
+            </Border>
+
+            <!-- SEKME 7: BİLDİRİMLER & UYARILAR -->
+            <Border x:Name="SayfaBildirimler" Style="{StaticResource PanelKartStili}" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="🔔 Sistem Bildirimleri ve Kritik Uyarılar" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                    <ListBox x:Name="LstBildirimler" Background="#111620" Foreground="#F87171" BorderBrush="#263042" FontSize="13" Padding="10"/>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </Grid>
+</Window>
