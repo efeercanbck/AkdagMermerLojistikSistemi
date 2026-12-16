@@ -186,8 +186,8 @@
                 <ComboBox x:Name="CmbYetki" Style="{StaticResource KoyuComboBoxStili}" Margin="0,0,0,16">
                     <ComboBoxItem Content="Filo Müdürü" IsSelected="True"/>
                     <ComboBoxItem Content="Bakım Sorumlusu"/>
-                    <ComboBoxItem Content="Lojistik / Operasyon Sorumlusu"/>
-                    <ComboBoxItem Content="Kantar Operatörü"/>
+                    <ComboBoxItem Content="Müşteri"/>
+                    <ComboBoxItem Content="Sevk Planlayıcı"/>
                     <ComboBoxItem Content="Sürücü / Şoför"/>
                 </ComboBox>
 

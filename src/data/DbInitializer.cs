@@ -101,7 +101,7 @@ namespace AkdagMermerLojistikSistemi.data
                 TalepTarihi TEXT NOT NULL,
                 IstenenTarih TEXT NOT NULL,
                 Durum TEXT NOT NULL DEFAULT 'Beklemede'
-                    CHECK (Durum IN ('Beklemede', 'Planlandi', 'Yolda', 'Tamamlandi', 'Iptal'))
+                    CHECK (Durum IN ('Beklemede', 'Planlandi', 'Yolda', 'Tamamlandi', 'Iptal')),
                 FOREIGN KEY (GuzergahId) REFERENCES Guzergah(Id),
                 FOREIGN KEY (OlusturanKullaniciId) REFERENCES Kullanici(Id)
             );
