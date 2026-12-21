@@ -8,7 +8,7 @@ namespace AkdagMermerLojistikSistemi.data
     {
         // Birim testlerde gecici veritabani verebilmek icin degistirilebilir yol
         public static string VeritabaniYolu { get; set; } =
-            Path.Combine(AppContext.BaseDirectory, "blokfilo.db");
+            Path.Combine(AppContext.BaseDirectory, "AkdagMermerVeritabani.db");
 
         public static string BaglantiMetni =>
             $"Data Source={VeritabaniYolu};Default Timeout=5;";

@@ -11,17 +11,12 @@ namespace AkdagMermerLojistikSistemi.data
             using var baglanti = DatabaseConnection.BaglantiOlustur();
 
             // WPF ve Surucu Web ayni dosyaya erisirken kilitlenmeyi onlemek icin WAL modu
-            //Aynı veritabanı dosyasına birden fazla bağlantının aynı anda yazabilmesini sağlar ve okuma işlemleri sırasında yazma işlemlerinin engellenmesini önler.
+            //Okuma ve yazma işlemlerinin birbirini engellemesini önler; biri okurken diğeri aynı anda yazabilir.
             using (var walKomut = baglanti.CreateCommand())
             {
                 walKomut.CommandText = "PRAGMA journal_mode = WAL;";
                 walKomut.ExecuteNonQuery();
             }
-
-            //Müşteri giriş yaptığında LokasyonId değişkeni Lokasyon daki ID'e atanacak ve VarisLokasyonId ile eşleşecek. Böylece müşteri sadece kendi lokasyonuna ait talepleri görebilecek.
-            //Lokasyonda seçilen ID ise Guzergah tablosundaki CikisLokasyonId ile eşleşecek ve sadece o lokasyondan başlayan güzergahlar listelenecek.
-            //Bu eşleşmeler sonucunda sevk planlayıcı sadece kendi lokasyonuna ait güzergahları ve müşterileri görebilecek. Böylece sistemdeki tüm lokasyonlar ve güzergahlar tek bir veritabanında tutulacak, ancak kullanıcılar sadece kendi lokasyonlarına ait verilere erişebilecek.
-
 
             string sql = @"
             -- 1. Lokasyon (Ocak, Fabrika, Liman, Musteri)
@@ -133,7 +128,6 @@ namespace AkdagMermerLojistikSistemi.data
                 PlanlananTarih TEXT NOT NULL,
                 TamamlanmaTarihi TEXT NULL,
                 Tutar REAL NOT NULL CHECK (Tutar >= 0),
-                ZamanindaTamamlandiMi INTEGER NULL CHECK (ZamanindaTamamlandiMi IN (0, 1)),
                 Durum TEXT NOT NULL DEFAULT 'Planlandi'
                     CHECK (Durum IN ('Planlandi', 'Yolda', 'Tamamlandi', 'Iptal')),
                 FOREIGN KEY (DisTasiyiciId) REFERENCES DisTasiyici(Id),
