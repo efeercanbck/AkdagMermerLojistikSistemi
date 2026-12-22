@@ -188,7 +188,7 @@
                     <ComboBoxItem Content="Bakım Sorumlusu"/>
                     <ComboBoxItem Content="Müşteri"/>
                     <ComboBoxItem Content="Sevk Planlayıcı"/>
-                    <ComboBoxItem Content="Sürücü / Şoför"/>
+                    <ComboBoxItem Content="Sürücü"/>
                 </ComboBox>
 
                 <!-- ŞİFREMİ UNUTTUM -->

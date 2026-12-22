@@ -23,17 +23,27 @@ namespace AkdagMermerLojistikSistemi.ui
                     this.Close();
                     break;
 
+                case "Müşteri":
+                    var MusteriPenceresi = new MusteriPaneli();
+                    MusteriPenceresi.Show();
+                    this.Close();
+                    break;
+
                 case "Bakım Sorumlusu":
-                case "Lojistik / Operasyon Sorumlusu":
                     var bsPencere = new BakimSorumlusuPenceresi();
                     bsPencere.Show();
                     this.Close();
                     break;
 
-                case "Kantar Operatörü":
-                case "Sürücü / Şoför":
-                    MessageBox.Show($"{yetki} modülü proje ortağının (A kişisi) ekranına bağlanacaktır.",
-                                    "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
+                case "Sevk Planlayıcı":
+                    var SpPencere = new SevkPlanlayiciPaneli();
+                    SpPencere.Show();
+                    this.Close();
+                    break;
+                case "Sürücü":
+                    var SurucuPencere = new SurucuPaneli();
+                    SurucuPencere.Show();
+                    this.Close();
                     break;
             }
         }
