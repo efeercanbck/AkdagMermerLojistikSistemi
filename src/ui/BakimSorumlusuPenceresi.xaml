@@ -123,7 +123,7 @@
                 </Border>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock x:Name="TxtKullaniciBaslik" Text="Bakım Sorumlusu" Foreground="White" FontSize="15" FontWeight="Bold"/>
-                    <TextBlock Text="Bakım &amp; Servis Yönetimi | Akdağ Mermer Lojistik" Foreground="#94A3B8" FontSize="12"/>
+                    <TextBlock Text="Bakım &amp; Servis Yönetimi | Akdağ Mermer Lojistik (SQLite Bağlı)" Foreground="#94A3B8" FontSize="12"/>
                 </StackPanel>
             </StackPanel>
 
@@ -143,7 +143,9 @@
                         Style="{StaticResource NavButonStili}" Click="NavMenu_Click"/>
                 <Button Tag="SayfaBakimGecmisi" Content="📋 Bakım Geçmişi"
                         Style="{StaticResource NavButonStili}" Click="NavMenu_Click"/>
-                <Button Tag="SayfaTakip" Content="🛞 Lastik &amp; Muayene Takibi"
+                <Button Tag="SayfaAracDurumu" Content="🚚 Araç &amp; Km Durumu"
+                        Style="{StaticResource NavButonStili}" Click="NavMenu_Click"/>
+                <Button Tag="SayfaYakit" Content="⛽ Yakıt Kayıtları"
                         Style="{StaticResource NavButonStili}" Click="NavMenu_Click"/>
             </StackPanel>
         </Border>
@@ -168,33 +170,33 @@
 
                     <Border Grid.Column="0" Style="{StaticResource KpiKartStili}">
                         <StackPanel>
-                            <TextBlock Text="🔧 Servisteki Araçlar" Foreground="#FBBF24" FontSize="12"/>
-                            <TextBlock x:Name="TxtKpiServisteki" Text="0 Araç" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,4"/>
-                            <TextBlock Text="Devam Eden İşlem" Foreground="#64748B" FontSize="11"/>
+                            <TextBlock Text="🔧 Servisteki Kayıtlar" Foreground="#FBBF24" FontSize="12"/>
+                            <TextBlock x:Name="TxtKpiServisteki" Text="0 Kayıt" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,4"/>
+                            <TextBlock Text="Durum: DevamEdiyor" Foreground="#64748B" FontSize="11"/>
                         </StackPanel>
                     </Border>
 
                     <Border Grid.Column="1" Style="{StaticResource KpiKartStili}">
                         <StackPanel>
-                            <TextBlock Text="📅 Yaklaşan Bakımlar" Foreground="#38BDF8" FontSize="12"/>
-                            <TextBlock x:Name="TxtKpiYaklasan" Text="0 Araç" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,4"/>
-                            <TextBlock Text="Önümüzdeki 15 Gün / 3.000 km" Foreground="#64748B" FontSize="11"/>
+                            <TextBlock Text="🚚 Toplam Çekici" Foreground="#38BDF8" FontSize="12"/>
+                            <TextBlock x:Name="TxtKpiToplamArac" Text="0 Araç" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,4"/>
+                            <TextBlock Text="Aktif / Pasif Dahil" Foreground="#64748B" FontSize="11"/>
                         </StackPanel>
                     </Border>
 
                     <Border Grid.Column="2" Style="{StaticResource KpiKartStili}">
                         <StackPanel>
-                            <TextBlock Text="✅ Tamamlanan Kayıtlar" Foreground="#34D399" FontSize="12"/>
+                            <TextBlock Text="✅ Tamamlanan Bakımlar" Foreground="#34D399" FontSize="12"/>
                             <TextBlock x:Name="TxtKpiTamamlanan" Text="0 Kayıt" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,4"/>
-                            <TextBlock Text="Bakım Geçmişi" Foreground="#64748B" FontSize="11"/>
+                            <TextBlock x:Name="TxtKpiToplamMaliyet" Text="Toplam: 0 TL" Foreground="#64748B" FontSize="11"/>
                         </StackPanel>
                     </Border>
 
                     <Border Grid.Column="3" Style="{StaticResource KpiKartStili}" BorderBrush="#7F1D1D">
                         <StackPanel>
-                            <TextBlock Text="⚠ Uyarı / Kontrol Bekleyen" Foreground="#F87171" FontSize="12" FontWeight="SemiBold"/>
-                            <TextBlock x:Name="TxtKpiUyari" Text="0 Araç" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,4"/>
-                            <TextBlock Text="Muayene veya Servis" Foreground="#FCA5A5" FontSize="11"/>
+                            <TextBlock Text="⛽ Toplam Yakıt Gideri" Foreground="#F87171" FontSize="12" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TxtKpiYakitGider" Text="0 TL" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,4"/>
+                            <TextBlock x:Name="TxtKpiYakitLitre" Text="Toplam: 0 L" Foreground="#FCA5A5" FontSize="11"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -230,13 +232,13 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
-                            <TextBlock Grid.Row="0" Text="🛠 Yaklaşan Periyodik Bakımlar" Foreground="White" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
-                            <DataGrid x:Name="DgYaklasanlar" Grid.Row="1" IsReadOnly="True">
+                            <TextBlock Grid.Row="0" Text="📋 Son Bakım Planları (BakimPlani Tablosu)" Foreground="White" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <DataGrid x:Name="DgBakimPlanlari" Grid.Row="1" IsReadOnly="True">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Plaka" Binding="{Binding Plaka}" Width="110"/>
-                                    <DataGridTextColumn Header="Bakım Türü" Binding="{Binding BakimTuru}" Width="140"/>
-                                    <DataGridTextColumn Header="Kalan Km / Gün" Binding="{Binding KalanBilgi}" Width="130"/>
-                                    <DataGridTextColumn Header="Tahmini Tarih" Binding="{Binding TahminiTarih}" Width="*"/>
+                                    <DataGridTextColumn Header="Bakım Türü" Binding="{Binding BakimTuru}" Width="*"/>
+                                    <DataGridTextColumn Header="Km Eşiği" Binding="{Binding KmEsigiYazi}" Width="120"/>
+                                    <DataGridTextColumn Header="Gün Eşiği" Binding="{Binding GunEsigiYazi}" Width="110"/>
+                                    <DataGridTextColumn Header="Tahmini Maliyet" Binding="{Binding MaliyetYazi}" Width="130"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </Grid>
@@ -253,19 +255,16 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- SOL: FORM -->
                     <StackPanel Grid.Column="0">
                         <TextBlock Text="➕ Yeni Bakım / Arıza Kaydı Ekle" Foreground="White" FontSize="17" FontWeight="Bold" Margin="0,0,0,16"/>
 
-                        <TextBlock Text="Araç Plakası" Style="{StaticResource LabelStili}"/>
-                        <ComboBox x:Name="CmbPlaka" Height="36" Margin="0,0,0,12"/>
+                        <TextBlock Text="Araç Plakası (Cekici Tablosu)" Style="{StaticResource LabelStili}"/>
+                        <ComboBox x:Name="CmbPlaka" DisplayMemberPath="Plaka" SelectedValuePath="Id" Height="36" Margin="0,0,0,12"/>
 
                         <TextBlock Text="Kayıt Tipi" Style="{StaticResource LabelStili}"/>
                         <ComboBox x:Name="CmbKayitTipi" Height="36" Margin="0,0,0,12">
                             <ComboBoxItem Content="PlanliBakim" IsSelected="True"/>
                             <ComboBoxItem Content="Ariza"/>
-                            <ComboBoxItem Content="Lastik"/>
-                            <ComboBoxItem Content="Fren / Balata"/>
                         </ComboBox>
 
                         <Grid Margin="0,0,0,12">
@@ -300,16 +299,15 @@
                             </StackPanel>
                         </Grid>
 
-                        <TextBlock Text="Açıklama / Yapılan İşlem" Style="{StaticResource LabelStili}"/>
+                        <TextBlock Text="Açıklama (Lastik, balata, enjektör vb.)" Style="{StaticResource LabelStili}"/>
                         <TextBox x:Name="TxtAciklama" Style="{StaticResource InputStili}" Height="72"
                                  TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Margin="0,0,0,18"/>
 
-                        <Button Content="💾 Kaydı Listeye Ekle (Otomatik: DevamEdiyor)" Height="40" Background="#2563EB"
+                        <Button Content="💾 Veritabanına Kaydet (DevamEdiyor)" Height="40" Background="#2563EB"
                                 Foreground="White" FontWeight="Bold" FontSize="13.5" BorderThickness="0"
                                 Cursor="Hand" Click="BtnKayitEkle_Click"/>
                     </StackPanel>
 
-                    <!-- SAĞ: DEVAM EDEN KAYITLAR -->
                     <Grid Grid.Column="2">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -323,12 +321,13 @@
                         </DockPanel>
                         <DataGrid x:Name="DgSonKayitlar" Grid.Row="1" IsReadOnly="True" SelectionMode="Single">
                             <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                                 <DataGridTextColumn Header="Plaka" Binding="{Binding Plaka}" Width="110"/>
-                                <DataGridTextColumn Header="Tip" Binding="{Binding KayitTipi}" Width="110"/>
-                                <DataGridTextColumn Header="Tarih" Binding="{Binding Tarih}" Width="105"/>
-                                <DataGridTextColumn Header="Km" Binding="{Binding Km}" Width="95"/>
-                                <DataGridTextColumn Header="Tutar" Binding="{Binding Tutar}" Width="100"/>
-                                <DataGridTextColumn Header="Durum" Binding="{Binding Durum}" Width="105"/>
+                                <DataGridTextColumn Header="Tip" Binding="{Binding KayitTipi}" Width="105"/>
+                                <DataGridTextColumn Header="Tarih" Binding="{Binding BaslangicTarihi}" Width="100"/>
+                                <DataGridTextColumn Header="Km" Binding="{Binding KmYazi}" Width="95"/>
+                                <DataGridTextColumn Header="Tutar" Binding="{Binding MaliyetYazi}" Width="100"/>
+                                <DataGridTextColumn Header="Durum" Binding="{Binding Durum}" Width="100"/>
                                 <DataGridTextColumn Header="Açıklama" Binding="{Binding Aciklama}" Width="*"/>
                             </DataGrid.Columns>
                         </DataGrid>
@@ -336,7 +335,7 @@
                 </Grid>
             </Border>
 
-            <!-- SEKME 3: BAKIM GEÇMİŞİ (SADECE TAMAMLANANLAR) -->
+            <!-- SEKME 3: BAKIM GEÇMİŞİ -->
             <Border x:Name="SayfaBakimGecmisi" Style="{StaticResource PanelKartStili}" Visibility="Collapsed">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -347,40 +346,106 @@
                     <DataGrid x:Name="DgTumGecmis" Grid.Row="1" IsReadOnly="True">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Plaka" Binding="{Binding Plaka}" Width="120"/>
-                            <DataGridTextColumn Header="Kayıt Tipi" Binding="{Binding KayitTipi}" Width="130"/>
-                            <DataGridTextColumn Header="Tarih" Binding="{Binding Tarih}" Width="120"/>
-                            <DataGridTextColumn Header="Km Sayacı" Binding="{Binding Km}" Width="110"/>
-                            <DataGridTextColumn Header="Maliyet" Binding="{Binding Tutar}" Width="120"/>
-                            <DataGridTextColumn Header="Durum" Binding="{Binding Durum}" Width="120"/>
+                            <DataGridTextColumn Header="Kayıt Tipi" Binding="{Binding KayitTipi}" Width="120"/>
+                            <DataGridTextColumn Header="Başlangıç" Binding="{Binding BaslangicTarihi}" Width="110"/>
+                            <DataGridTextColumn Header="Bitiş" Binding="{Binding BitisTarihi}" Width="110"/>
+                            <DataGridTextColumn Header="Km Sayacı" Binding="{Binding KmYazi}" Width="110"/>
+                            <DataGridTextColumn Header="Maliyet" Binding="{Binding MaliyetYazi}" Width="120"/>
                             <DataGridTextColumn Header="Açıklama" Binding="{Binding Aciklama}" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
             </Border>
 
-            <!-- SEKME 4: LASTİK & MUAYENE TAKİBİ -->
-            <Border x:Name="SayfaTakip" Style="{StaticResource PanelKartStili}" Visibility="Collapsed">
+            <!-- SEKME 4: ARAÇ & KM DURUMU -->
+            <Border x:Name="SayfaAracDurumu" Style="{StaticResource PanelKartStili}" Visibility="Collapsed">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
-                    <DockPanel Grid.Row="0" Margin="0,0,0,14">
-                        <TextBlock Text="🛞 Lastik, Muayene ve Sigorta Takibi" Foreground="White" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
-                        <Button Content="✔ Seçili Kaydı Tamamlandı (Uygun) Yap" HorizontalAlignment="Right"
-                                Background="#059669" Foreground="White" FontWeight="Bold" FontSize="12.5"
-                                Padding="12,6" BorderThickness="0" Cursor="Hand" Click="BtnTakipTamamla_Click"/>
-                    </DockPanel>
-                    <DataGrid x:Name="DgTakip" Grid.Row="1" IsReadOnly="True" SelectionMode="Single">
+                    <TextBlock Grid.Row="0" Text="🚚 Filodaki Çekiciler &amp; Güncel Km Durumu" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,14"/>
+                    <DataGrid x:Name="DgAracDurumu" Grid.Row="1" IsReadOnly="True">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Plaka" Binding="{Binding Plaka}" Width="130"/>
-                            <DataGridTextColumn Header="Muayene Bitiş" Binding="{Binding MuayeneTarih}" Width="140"/>
-                            <DataGridTextColumn Header="Sigorta Bitiş" Binding="{Binding SigortaTarih}" Width="140"/>
-                            <DataGridTextColumn Header="Son Lastik Değişimi" Binding="{Binding LastikBilgi}" Width="160"/>
-                            <DataGridTextColumn Header="Son İşlem" Binding="{Binding SonIslem}" Width="*"/>
-                            <DataGridTextColumn Header="Durum" Binding="{Binding Durum}" Width="160"/>
+                            <DataGridTextColumn Header="Plaka" Binding="{Binding Plaka}" Width="140"/>
+                            <DataGridTextColumn Header="Model Yılı" Binding="{Binding ModelYili}" Width="110"/>
+                            <DataGridTextColumn Header="Güncel Km" Binding="{Binding GuncelKmYazi}" Width="140"/>
+                            <DataGridTextColumn Header="Durum" Binding="{Binding DurumYazi}" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- SEKME 5: YAKIT KAYITLARI -->
+            <Border x:Name="SayfaYakit" Style="{StaticResource PanelKartStili}" Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="400"/>
+                        <ColumnDefinition Width="24"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="⛽ Yeni Araç Yakıt Kaydı" Foreground="White" FontSize="17" FontWeight="Bold" Margin="0,0,0,14"/>
+
+                        <TextBlock Text="Araç Plakası" Style="{StaticResource LabelStili}"/>
+                        <ComboBox x:Name="CmbYakitPlaka" DisplayMemberPath="Plaka" SelectedValuePath="Id" Height="36" Margin="0,0,0,12"/>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Litre" Style="{StaticResource LabelStili}"/>
+                                <TextBox x:Name="TxtYakitLitre" Style="{StaticResource InputStili}" Text=""
+                                         TextChanged="TxtYakitLitre_TextChanged"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock x:Name="LblYakitTutar" Text="Toplam Tutar (Otomatik)" Style="{StaticResource LabelStili}"/>
+                                <TextBox x:Name="TxtYakitTutar" Style="{StaticResource InputStili}" Text=""
+                                         IsReadOnly="True" Background="#1B2230" Foreground="#34D399"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Km Sayacı" Style="{StaticResource LabelStili}"/>
+                                <TextBox x:Name="TxtYakitKm" Style="{StaticResource InputStili}" Text=""/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Tarih" Style="{StaticResource LabelStili}"/>
+                                <DatePicker x:Name="DpYakitTarih" Height="36"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Button Content="💾 Yakıt Kaydını Veritabanına Ekle" Height="40" Background="#2563EB"
+                                Foreground="White" FontWeight="Bold" FontSize="13.5" BorderThickness="0"
+                                Cursor="Hand" Margin="0,8,0,0" Click="BtnYakitEkle_Click"/>
+                    </StackPanel>
+
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Yakıt Alım Geçmişi (YakitKaydi Tablosu)" Foreground="White" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <DataGrid x:Name="DgYakitKayitlari" Grid.Row="1" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Tarih" Binding="{Binding Tarih}" Width="120"/>
+                                <DataGridTextColumn Header="Plaka" Binding="{Binding Plaka}" Width="120"/>
+                                <DataGridTextColumn Header="Litre" Binding="{Binding LitreYazi}" Width="100"/>
+                                <DataGridTextColumn Header="Tutar" Binding="{Binding TutarYazi}" Width="120"/>
+                                <DataGridTextColumn Header="Km Sayacı" Binding="{Binding KmYazi}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
                 </Grid>
             </Border>
 
