@@ -21,8 +21,10 @@ namespace AkdagMermerLojistikSistemi.data.Models
         //ÖRN: ID=2 demek CikisLokasyonId=1 (Muğla Ocaktan), VarisLokasyonId=7 (Yalova Müşterisine) yolunu izleyecek anlamına gelir.
         public int Id { get; set; }
         //Güzergahın başlangıç noktası (örn: Muğla Ocak)
+        //Müşterinin seçtiği yer burasıdır
         public int CikisLokasyonId { get; set; }
         //Varış noktası (örn: İzmir Fabrika)
+        //Müşteri neredeyse burası ona eşittir
         public int VarisLokasyonId { get; set; }
         //Güzergahın toplam mesafesi (örn: Muğla Ocak - İzmir Fabrika = 300 km)
         public double MesafeKm { get; set; }
